@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Advocacia — Piracuruca, PI</title>
+<meta name="description" content="FC Advocacia. Serviços jurídicos em Piracuruca, PI. Agende sua consulta pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:ital,wght@0,400;0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101a24;
+    --ink-soft:#182430;
+    --ink-line: rgba(242,236,223,0.14);
+    --parchment:#f4efe2;
+    --parchment-dark:#e9dfc6;
+    --gold:#ab8a42;
+    --gold-light:#d1b06b;
+    --burgundy:#6d2732;
+    --text-dark:#1d2a33;
+    --muted:#5c6570;
+    --muted-light:#c9c2ad;
+    --radius:2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--text-dark);
+    background:var(--parchment);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .serif{font-family:'Frank Ruhl Libre',serif;}
+
+  .container{
+    width:100%;
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  @media(max-width:640px){
+    .container{padding:0 22px;}
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:.12s;}
+  .reveal-delay-2{transition-delay:.24s;}
+  .reveal-delay-3{transition-delay:.36s;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{animation:none !important;}
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:500;
+    padding:22px 0;
+    transition:padding .4s ease, background .4s ease, box-shadow .4s ease;
+  }
+  header .container{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(16,26,36,0.94);
+    backdrop-filter:blur(6px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.18);
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    color:var(--parchment);
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:20px;
+    letter-spacing:.02em;
+  }
+  .brand .seal-mini{width:34px;height:34px;flex-shrink:0;}
+  .nav-links{
+    display:flex;align-items:center;gap:34px;
+  }
+  .nav-links a{
+    color:var(--muted-light);
+    font-size:13.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .3s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--gold-light);
+    transition:width .35s ease;
+  }
+  .nav-links a:hover{color:var(--parchment);}
+  .nav-links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 26px;
+    font-size:13.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:var(--radius);
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, background .35s ease, color .35s ease, border-color .35s ease;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:#1a1206;
+  }
+  .btn-gold:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px -10px rgba(171,138,66,0.55);
+  }
+  .btn-ghost{
+    border-color:var(--ink-line);
+    color:var(--parchment);
+    background:transparent;
+  }
+  .btn-ghost:hover{
+    border-color:var(--gold-light);
+    color:var(--gold-light);
+  }
+  .btn-nav{padding:11px 22px;font-size:12.5px;}
+
+  .nav-cta{display:flex;align-items:center;gap:22px;}
+  .nav-phone{
+    color:var(--muted-light);font-size:13px;letter-spacing:.03em;
+    display:flex;align-items:center;gap:7px;
+  }
+
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .nav-phone{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(171,138,66,0.13), transparent 45%),
+      linear-gradient(180deg,#0c141c,var(--ink) 55%,#141f29);
+    color:var(--parchment);
+    display:flex;align-items:center;
+    padding:140px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--ink-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink-line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.35;
+    mask-image:linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+  }
+  .hero .container{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    align-items:center;
+    gap:40px;
+  }
+  @media(max-width:900px){
+    .hero .container{grid-template-columns:1fr;text-align:center;}
+    .hero-seal-wrap{order:-1;margin:0 auto 8px;}
+  }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold-light);font-weight:600;
+    margin-bottom:26px;
+  }
+  .eyebrow .line{width:30px;height:1px;background:var(--gold-light);}
+  @media(max-width:900px){
+    .eyebrow{justify-content:center;}
+  }
+
+  h1{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:500;
+    font-size:clamp(38px,5.4vw,62px);
+    line-height:1.12;
+    letter-spacing:-.01em;
+    margin-bottom:26px;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--gold-light);
+    font-weight:500;
+  }
+  .hero p.lede{
+    font-size:17.5px;
+    line-height:1.7;
+    color:var(--muted-light);
+    max-width:480px;
+    margin-bottom:38px;
+  }
+  @media(max-width:900px){
+    .hero p.lede{margin-left:auto;margin-right:auto;}
+  }
+
+  .hero-actions{
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  }
+  @media(max-width:900px){.hero-actions{justify-content:center;}}
+
+  .hero-note{
+    display:flex;align-items:center;gap:9px;
+    font-size:13.5px;color:var(--muted-light);
+  }
+  .status-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#7fbf7f;
+    box-shadow:0 0 0 3px rgba(127,191,127,0.2);
+  }
+
+  .hero-stats{
+    display:flex;gap:36px;
+    margin-top:52px;
+    padding-top:30px;
+    border-top:1px solid var(--ink-line);
+  }
+  @media(max-width:900px){.hero-stats{justify-content:center;}}
+  .hero-stats .num{
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:26px;color:var(--parchment);
+  }
+  .hero-stats .lbl{
+    font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-light);margin-top:4px;
+  }
+
+  /* seal */
+  .hero-seal-wrap{display:flex;justify-content:center;align-items:center;}
+  .seal{width:min(280px,64vw);height:auto;}
+  .seal-ring{animation:spin 60s linear infinite;transform-origin:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){.seal-ring{animation:none;}}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;padding:110px 0;}
+  @media(max-width:640px){section{padding:80px 0;}}
+
+  .section-head{
+    max-width:620px;
+    margin-bottom:64px;
+  }
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head .eyebrow{color:var(--burgundy);}
+  .section-head .eyebrow .line{background:var(--burgundy);}
+  .section-head h2{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:500;
+    font-size:clamp(28px,3.6vw,42px);
+    line-height:1.2;
+    color:var(--text-dark);
+  }
+  .section-head p{
+    margin-top:18px;
+    font-size:16px;line-height:1.75;
+    color:var(--muted);
+  }
+
+  /* ---------- sobre ---------- */
+  .sobre{background:var(--parchment);}
+  .sobre-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+  }
+  @media(max-width:860px){.sobre-grid{grid-template-columns:1fr;gap:44px;}}
+  .sobre-copy p{
+    font-size:16px;line-height:1.85;color:var(--muted);margin-bottom:18px;
+  }
+  .stars-row{
+    display:flex;align-items:center;gap:12px;margin-top:26px;
+  }
+  .stars{color:var(--gold);font-size:19px;letter-spacing:2px;}
+  .stars-meta{font-size:13.5px;color:var(--muted);}
+  .stars-meta strong{color:var(--text-dark);}
+
+  .sobre-card{
+    background:var(--ink);
+    color:var(--parchment);
+    padding:44px 38px;
+    position:relative;
+    border-left:3px solid var(--gold);
+  }
+  .sobre-card .quote-mark{
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:64px;color:var(--gold);line-height:1;margin-bottom:6px;opacity:.85;
+  }
+  .sobre-card p{
+    font-family:'Frank Ruhl Libre',serif;
+    font-style:italic;
+    font-size:20px;
+    line-height:1.55;
+    margin-bottom:22px;
+  }
+  .sobre-card .who{
+    font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-light);
+    display:flex;align-items:center;gap:10px;
+  }
+  .sobre-card .who::before{content:'';width:22px;height:1px;background:var(--gold-light);}
+
+  /* ---------- serviços ---------- */
+  .servicos{background:var(--ink);color:var(--parchment);}
+  .servicos .section-head h2{color:var(--parchment);}
+  .servicos .section-head p{color:var(--muted-light);}
+  .servicos .eyebrow{color:var(--gold-light);}
+  .servicos .eyebrow .line{background:var(--gold-light);}
+
+  .serv-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--ink-line);
+    border-left:1px solid var(--ink-line);
+  }
+  @media(max-width:860px){.serv-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.serv-grid{grid-template-columns:1fr;}}
+
+  .serv-item{
+    padding:38px 32px;
+    border-right:1px solid var(--ink-line);
+    border-bottom:1px solid var(--ink-line);
+    transition:background .4s ease;
+  }
+  .serv-item:hover{background:rgba(171,138,66,0.06);}
+  .serv-item .icon{
+    width:34px;height:34px;color:var(--gold-light);margin-bottom:22px;
+  }
+  .serv-item h3{
+    font-family:'Frank Ruhl Libre',serif;font-weight:500;
+    font-size:19px;margin-bottom:10px;
+  }
+  .serv-item p{font-size:14.5px;line-height:1.65;color:var(--muted-light);}
+
+  /* ---------- localização ---------- */
+  .local{background:var(--parchment-dark);}
+  .local-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:1px solid rgba(29,42,51,0.12);
+  }
+  @media(max-width:860px){.local-grid{grid-template-columns:1fr;}}
+  .local-info{padding:56px;background:var(--parchment);}
+  .local-info h3{
+    font-family:'Frank Ruhl Libre',serif;font-size:24px;margin-bottom:26px;
+  }
+  .local-row{
+    display:flex;gap:16px;margin-bottom:22px;align-items:flex-start;
+  }
+  .local-row .icon{width:19px;height:19px;color:var(--burgundy);flex-shrink:0;margin-top:3px;}
+  .local-row .lbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .local-row .val{font-size:15.5px;color:var(--text-dark);line-height:1.5;}
+  .local-map{
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    padding:56px;
+    position:relative;
+    min-height:260px;
+  }
+  .local-map::before{
+    content:'';position:absolute;inset:0;
+    background-image:linear-gradient(var(--ink-line) 1px,transparent 1px),linear-gradient(90deg,var(--ink-line) 1px,transparent 1px);
+    background-size:38px 38px;
+  }
+  .local-map .pin-block{position:relative;z-index:2;text-align:center;}
+  .local-map .pin{width:44px;height:44px;color:var(--gold-light);margin:0 auto 18px;}
+  .local-map p{color:var(--muted-light);font-size:14px;margin-bottom:22px;max-width:260px;}
+
+  /* ---------- cta final ---------- */
+  .cta-final{
+    background:linear-gradient(155deg,#151c14,#1c2818 55%,#151c14);
+    color:var(--parchment);
+    text-align:center;
+  }
+  .cta-final h2{
+    font-family:'Frank Ruhl Libre',serif;font-weight:500;
+    font-size:clamp(28px,4.2vw,46px);
+    max-width:640px;margin:0 auto 22px;line-height:1.2;
+  }
+  .cta-final p{
+    color:var(--muted-light);font-size:16px;margin-bottom:40px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:#0c141c;color:var(--muted-light);
+    padding:56px 0 34px;
+  }
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;
+    padding-bottom:34px;border-bottom:1px solid var(--ink-line);
+  }
+  .footer-brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Frank Ruhl Libre',serif;font-size:19px;color:var(--parchment);
+  }
+  .footer-brand .seal-mini{width:30px;height:30px;}
+  .footer-links{display:flex;gap:34px;flex-wrap:wrap;}
+  .footer-links a{font-size:13px;letter-spacing:.03em;color:var(--muted-light);transition:color .3s ease;}
+  .footer-links a:hover{color:var(--gold-light);}
+  .footer-bottom{
+    padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:#6b7480;
+  }
+
+  /* ---------- whatsapp float ---------- */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:600;
+    display:flex;align-items:center;gap:12px;
+  }
+  .wa-tooltip{
+    background:var(--ink);color:var(--parchment);
+    padding:10px 16px;border-radius:3px;font-size:13px;
+    white-space:nowrap;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+    opacity:0;transform:translateX(8px);
+    transition:opacity .35s ease, transform .35s ease;
+    pointer-events:none;
+  }
+  .wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0);}
+  .wa-btn{
+    width:60px;height:60px;border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 28px -6px rgba(37,211,102,0.55);
+    position:relative;
+    animation:float-pulse 3.2s ease-in-out infinite;
+  }
+  .wa-btn::after{
+    content:'';position:absolute;inset:0;border-radius:50%;
+    box-shadow:0 0 0 0 rgba(37,211,102,0.55);
+    animation:pulse-ring 2.6s ease-out infinite;
+  }
+  @keyframes pulse-ring{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.45);}
+    80%{box-shadow:0 0 0 18px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+  @keyframes float-pulse{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wa-btn,.wa-btn::after{animation:none;}
+  }
+  .wa-btn svg{width:30px;height:30px;}
+  @media(max-width:640px){
+    .wa-tooltip{display:none;}
+    .wa-float{right:16px;bottom:16px;}
+    .wa-btn{width:56px;height:56px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <a href="#top" class="brand">
+      <svg class="seal-mini" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="28" stroke="#ab8a42" stroke-width="1.4"/>
+        <circle cx="30" cy="30" r="22" stroke="#ab8a42" stroke-width="1"/>
+        <text x="30" y="36" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="17" fill="#f4efe2">FC</text>
+      </svg>
+      <span>FC Advocacia</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#local">Localização</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-phone">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+        (86) 99865-8971
+      </span>
+      <a href="https://wa.me/5586998658971?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-gold btn-nav">Agendar</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-copy">
+      <div class="eyebrow reveal in"><span class="line"></span> FC Advocacia · Piracuruca, PI</div>
+      <h1 class="reveal in">Sua causa, conduzida com <em>competência e compromisso</em>.</h1>
+      <p class="lede reveal in reveal-delay-1">Atendimento jurídico próximo e atencioso, do primeiro contato à resolução. Marque sua consulta agora mesmo, direto pelo WhatsApp — sem burocracia.</p>
+      <div class="hero-actions reveal in reveal-delay-2">
+        <a href="https://wa.me/5586998658971?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.83 14.24c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.3-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <span class="hero-note"><span class="status-dot"></span> Aberto agora · Fecha 17:00</span>
+      </div>
+
+      <div class="hero-stats reveal in reveal-delay-3">
+        <div>
+          <div class="num">5,0</div>
+          <div class="lbl">Avaliação no Google</div>
+        </div>
+        <div>
+          <div class="num">100%</div>
+          <div class="lbl">Atendimento local</div>
+        </div>
+        <div>
+          <div class="num">1º</div>
+          <div class="lbl">Contato sem custo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-seal-wrap reveal in reveal-delay-2">
+      <svg class="seal" viewBox="0 0 320 320" fill="none">
+        <g class="seal-ring">
+          <circle cx="160" cy="160" r="148" stroke="#ab8a42" stroke-width="1" stroke-dasharray="2 7"/>
+        </g>
+        <circle cx="160" cy="160" r="126" stroke="#ab8a42" stroke-width="1.3" opacity="0.6"/>
+        <circle cx="160" cy="160" r="108" fill="#182430" stroke="#ab8a42" stroke-width="1.3"/>
+        <path id="curve" d="M 65 160 A 95 95 0 0 1 255 160" fill="none"/>
+        <text font-family="Inter" font-size="11.5" letter-spacing="3.5" fill="#d1b06b">
+          <textPath href="#curve" startOffset="50%" text-anchor="middle">SERVIÇOS JURÍDICOS</textPath>
+        </text>
+        <path id="curve2" d="M 255 165 A 95 95 0 0 1 65 165" fill="none"/>
+        <text font-family="Inter" font-size="11.5" letter-spacing="3.5" fill="#d1b06b">
+          <textPath href="#curve2" startOffset="50%" text-anchor="middle">PIRACURUCA · PI</textPath>
+        </text>
+        <text x="160" y="178" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-style="italic" font-size="58" fill="#f4efe2">FC</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-copy reveal">
+        <div class="eyebrow"><span class="line"></span> Sobre o escritório</div>
+        <h2 class="serif" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:22px;line-height:1.25;">Uma advocacia de portas abertas, no coração de Piracuruca</h2>
+        <p>A FC Advocacia atende com foco em proximidade: cada cliente é recebido com atenção individual, explicações claras e retorno rápido — sem o distanciamento comum em escritórios grandes.</p>
+        <p>O reconhecimento vem de quem já foi atendido. Confira abaixo o que dizem sobre o trabalho realizado.</p>
+        <div class="stars-row">
+          <span class="stars">★★★★★</span>
+          <span class="stars-meta"><strong>5,0</strong> de avaliação · 2 avaliações no Google</span>
+        </div>
+      </div>
+      <div class="sobre-card reveal reveal-delay-1">
+        <div class="quote-mark">"</div>
+        <p>Competência, qualidade e compromisso.</p>
+        <div class="who">Ana Alves · Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="line"></span> Áreas de atuação</div>
+      <h2>Orientação jurídica para cada etapa da sua causa</h2>
+      <p>Do primeiro esclarecimento ao acompanhamento processual, com linguagem clara e atenção aos detalhes.</p>
+    </div>
+  </div>
+  <div class="serv-grid">
+    <div class="serv-item reveal">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8l-3 6a4 4 0 0 0 8 0zM19 8l-3 6a4 4 0 0 0 8 0zM3 8h18M8 4l4-1 4 1"/></svg>
+      <h3>Direito Civil</h3>
+      <p>Contratos, indenizações, questões patrimoniais e disputas entre particulares.</p>
+    </div>
+    <div class="serv-item reveal reveal-delay-1">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.4 14.5L16 10 4 20V4h12"/><path d="M18 7l3 3-9 9-3.5 1L9 16.5z"/></svg>
+      <h3>Direito de Família</h3>
+      <p>Divórcio, pensão alimentícia, guarda e demais questões familiares com cuidado e discrição.</p>
+    </div>
+    <div class="serv-item reveal reveal-delay-2">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
+      <h3>Direito Trabalhista</h3>
+      <p>Verbas rescisórias, assédio, acidentes de trabalho e ações contra empregadores.</p>
+    </div>
+    <div class="serv-item reveal">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      <h3>Direito do Consumidor</h3>
+      <p>Defesa contra cobranças indevidas, produtos com defeito e práticas abusivas.</p>
+    </div>
+    <div class="serv-item reveal reveal-delay-1">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Assessoria Contratual</h3>
+      <p>Elaboração e revisão de contratos, com foco em prevenção de conflitos futuros.</p>
+    </div>
+    <div class="serv-item reveal reveal-delay-2">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
+      <h3>Consultoria Jurídica</h3>
+      <p>Orientação preventiva para pessoas físicas e pequenos negócios da região.</p>
+    </div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--burgundy);"><span class="line" style="background:var(--burgundy);"></span> Onde estamos</div>
+      <h2>Atendimento presencial em Piracuruca</h2>
+    </div>
+    <div class="local-grid reveal">
+      <div class="local-info">
+        <h3 class="serif">Informações de contato</h3>
+        <div class="local-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><div class="lbl">Endereço</div><div class="val">Av. Aurélio Brito, 832 — COLIBRI<br>Piracuruca - PI, 64240-000</div></div>
+        </div>
+        <div class="local-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><div class="lbl">Horário</div><div class="val">Aberto agora · Fecha às 17:00</div></div>
+        </div>
+        <div class="local-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          <div><div class="lbl">Telefone / WhatsApp</div><div class="val">(86) 99865-8971</div></div>
+        </div>
+        <a href="https://wa.me/5586998658971?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:10px;background:linear-gradient(135deg,#d1b06b,#ab8a42);color:#1a1206;">Agendar consulta</a>
+      </div>
+      <div class="local-map">
+        <div class="pin-block">
+          <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Av. Aurélio Brito, 832, COLIBRI — Piracuruca, PI</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.%20Aur%C3%A9lio%20Brito%2C%20832%2C%20COLIBRI%2C%20Piracuruca%20-%20PI%2C%2064240-000" target="_blank" rel="noopener" class="btn btn-ghost">Abrir no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="avaliacoes">
+  <div class="container reveal">
+    <div class="eyebrow" style="justify-content:center;color:var(--gold-light);"><span class="line" style="background:var(--gold-light);"></span> Pronto para conversar?</div>
+    <h2>Agende sua consulta agora e resolva sua questão com quem entende do assunto.</h2>
+    <p>Resposta rápida pelo WhatsApp — sem formulários, sem espera.</p>
+    <a href="https://wa.me/5586998658971?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.83 14.24c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.3-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="seal-mini" viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="28" stroke="#ab8a42" stroke-width="1.4"/>
+          <circle cx="30" cy="30" r="22" stroke="#ab8a42" stroke-width="1"/>
+          <text x="30" y="36" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="17" fill="#f4efe2">FC</text>
+        </svg>
+        <span>FC Advocacia</span>
+      </div>
+      <div class="footer-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#local">Localização</a>
+        <a href="https://wa.me/5586998658971" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> FC Advocacia — Av. Aurélio Brito, 832, Piracuruca - PI</span>
+      <span>Serviços jurídicos</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-tooltip">Agendar pelo WhatsApp</span>
+  <a href="https://wa.me/5586998658971?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="wa-btn" aria-label="Agendar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.83 14.24c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.3-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
